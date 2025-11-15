@@ -19,19 +19,24 @@ export class ToDoListService implements OnModuleInit {
     }
   }
 
-  async findAll() {
-    const queryText = `SELECT id, text, completed FROM todo`;
-    const res = await this.databaseService.executeQuery(queryText);
+  async findAll(limit?: number) {
+    let queryText = `SELECT id, text, completed FROM todo ORDER BY id ASC`;
+    const params: any[] = [];
+    if (limit) {
+      queryText += ` LIMIT $1`;
+      params.push(limit);
+    }
+    const res = await this.databaseService.executeQuery(queryText, params);
     return res.rows;
   }
 
   async create(text: string) {
     const queryText = `INSERT INTO todo (text) VALUES ($1) RETURNING id,text,completed`;
     const res = await this.databaseService.executeQuery(queryText, [text]);
-    return res.rows;
+    return res.rows[0];
   }
 
-  async delete(id: number) {
+  async remove(id: number) {
     const queryText = `DELETE FROM todo WHERE id=$1 RETURNING *`;
     const res = await this.databaseService.executeQuery(queryText, [id]);
     return res.rows.length > 0;
@@ -44,15 +49,32 @@ export class ToDoListService implements OnModuleInit {
     return res.rows.length ? res.rows[0] : null;
   }
 
-  async sortAsc() {
+  async sortByTextAsc() {
     const queryText = `SELECT * FROM todo ORDER BY text ASC, id ASC`;
     const res = await this.databaseService.executeQuery(queryText);
     return res.rows;
   }
 
-  async sortDesc() {
+  async sortByTextDesc() {
     const queryText = `SELECT * FROM todo ORDER BY text DESC, id DESC`;
     const res = await this.databaseService.executeQuery(queryText);
+    return res.rows;
+  }
+
+  async findByStatus(isCompleted: boolean) {
+    const queryText = `SELECT * FROM todo WHERE completed= $1 ORDER BY id ASC`;
+    const res = await this.databaseService.executeQuery(queryText, [
+      isCompleted,
+    ]);
+    return res.rows;
+  }
+
+  async searchByText(searchTerm: string) {
+    const searchPattern = `%${searchTerm}%`;
+    const queryText = `SELECT * FROM todo WHERE text LIKE $1 ORDER BY id ASC`;
+    const res = await this.databaseService.executeQuery(queryText, [
+      searchPattern,
+    ]);
     return res.rows;
   }
 }
