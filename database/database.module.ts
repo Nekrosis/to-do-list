@@ -11,7 +11,7 @@ const databaseProviders = [
     useValue: new Pool({
       user: 'postgres',
       host: 'localhost',
-      database: 'todolist',
+      database: 'list',
       password: '1234',
       port: 5432,
     }),

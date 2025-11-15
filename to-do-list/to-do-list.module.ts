@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
-import { DatabaseModule } from './database/database.module';
+import { DatabaseModule } from '../database/database.module';
 import { ToDoListController } from './to-do-list.controller';
 import { ToDoListService } from './to-do-list.service';
 
 @Module({
-  imports: [DatabaseModule, ToDoListModule],
+  imports: [DatabaseModule],
   controllers: [ToDoListController],
   providers: [ToDoListService],
 })
