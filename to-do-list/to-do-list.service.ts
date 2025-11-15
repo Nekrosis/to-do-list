@@ -1,6 +1,6 @@
 import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 // import { CreateToDoListDto } from './dto/create-to-do-list.dto';
-import { DatabaseService } from './database/database.service';
+import { DatabaseService } from '../database/database.service';
 
 @Injectable()
 export class ToDoListService implements OnModuleInit {

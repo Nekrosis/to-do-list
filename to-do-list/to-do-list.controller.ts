@@ -9,8 +9,8 @@ import {
   Post,
 } from '@nestjs/common';
 import { ToDoListService } from './to-do-list.service';
-import { CreateToDoListDto } from './dto/create-to-do-list.dto';
-import { UpdateToDoListDto } from './dto/update-to-do-list.dto';
+import { CreateToDoListDto } from '../dto/create-to-do-list.dto';
+import { UpdateToDoListDto } from '../dto/update-to-do-list.dto';
 
 @Controller('todo-lists')
 export class ToDoListController {
